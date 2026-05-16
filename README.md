@@ -1,6 +1,8 @@
 # Kizuna
 
-![Kizuna logo](./Kizuna.png)
+<p align="center">
+  <img src="docs/assets/kizuna-logo.png" alt="Kizuna logo" width="180">
+</p>
 
 Kizuna is a self-hosted Windows connectivity probe service built for restricted, unstable, and private network environments. It provides Microsoft-compatible NCSI and NLA probe behavior, local DNS answers, health reporting, and production-friendly deployment options.
 
