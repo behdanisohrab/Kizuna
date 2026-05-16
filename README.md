@@ -1,5 +1,7 @@
 # Kizuna
 
+![Kizuna logo](./Kizuna.png)
+
 Kizuna is a self-hosted Windows connectivity probe service built for restricted, unstable, and private network environments. It provides Microsoft-compatible NCSI and NLA probe behavior, local DNS answers, health reporting, and production-friendly deployment options.
 
 Repository: `github.com/behdanisohrab/kizuna`
@@ -80,4 +82,4 @@ CI test workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
 GHCR publish workflow: [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml)
 
-The publish workflow builds multi-arch images and pushes to `ghcr.io/behdanisohrab/kizuna` on `main` pushes, version tags (`v*`), and manual runs.
+The publish workflow builds multi-arch images and pushes to `ghcr.io/behdanisohrab/kizuna` when a new GitHub release is published. The image is tagged with the release tag and `latest`.

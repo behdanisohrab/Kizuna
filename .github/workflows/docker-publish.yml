@@ -1,9 +1,8 @@
 name: docker-publish
 
 on:
-  push:
-    branches: ["main"]
-    tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -36,10 +35,9 @@ jobs:
         with:
           images: ghcr.io/behdanisohrab/kizuna
           tags: |
-            type=ref,event=branch
-            type=ref,event=tag
+            type=raw,value=${{ github.event.release.tag_name }},enable=${{ github.event_name == 'release' }}
             type=sha
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ github.event_name == 'release' }}
 
       - name: Build and push
         uses: docker/build-push-action@v6
