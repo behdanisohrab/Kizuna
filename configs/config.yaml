@@ -1,0 +1,53 @@
+http:
+  addr: ":8080"
+  tls: false
+  tls_cert_file: ""
+  tls_key_file: ""
+  tls_client_ca: ""
+  require_mtls: false
+  read_timeout: "5s"
+  write_timeout: "5s"
+  idle_timeout: "60s"
+  enable_http3: false
+  http3_addr: ":8443"
+  behind_proxy: true
+  real_ip_header: "X-Forwarded-For"
+  max_header_bytes: 8192
+
+dns:
+  addr: ":5353"
+  udp_size: 1232
+  rate_limit_rps: 1000
+  enable_tcp: true
+  enable_udp: true
+  refuse_any: true
+  a_records:
+    dns.kizuna.ir.: "131.107.255.255"
+  aaaa_records: {}
+
+probe:
+  connect_test_string: "Microsoft Connect Test"
+  ncsi_string: "Microsoft NCSI"
+
+portal:
+  enabled: false
+  redirect_url: ""
+
+security:
+  allowed_cidrs: []
+  rate_limit_rps: 5000
+  rate_limit_burst: 2000
+  enable_hsts: true
+  trusted_proxy_ips: []
+
+upstream:
+  enabled: false
+  targets:
+    - "https://www.microsoft.com"
+    - "https://www.bing.com"
+  timeout: "2s"
+  check_interval: "15s"
+
+logging:
+  level: "info"
+  json: true

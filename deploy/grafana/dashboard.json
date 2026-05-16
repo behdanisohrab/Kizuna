@@ -1,0 +1,22 @@
+{
+  "title": "kizuna",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP Requests",
+      "targets": [{"expr": "sum(rate(kizuna_http_requests_total[1m]))"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "DNS Queries",
+      "targets": [{"expr": "sum(rate(kizuna_dns_queries_total[1m]))"}]
+    },
+    {
+      "type": "stat",
+      "title": "Upstream",
+      "targets": [{"expr": "kizuna_upstream_ok"}]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

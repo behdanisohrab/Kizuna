@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kizuna
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kizuna
+  template:
+    metadata:
+      labels:
+        app: kizuna
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/behdanisohrab/kizuna:latest
+        args: ["-config", "/etc/kizuna/config.yaml"]
+        ports:
+        - containerPort: 8080
+        - containerPort: 5353
+          protocol: UDP
+        - containerPort: 5353
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+        volumeMounts:
+        - name: config
+          mountPath: /etc/kizuna
+      volumes:
+      - name: config
+        configMap:
+          name: kizuna-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kizuna
+spec:
+  selector:
+    app: kizuna
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  - name: dns-udp
+    port: 53
+    targetPort: 5353
+    protocol: UDP
+  - name: dns-tcp
+    port: 53
+    targetPort: 5353
+    protocol: TCP

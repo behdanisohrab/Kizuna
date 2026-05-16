@@ -1,0 +1,9 @@
+FROM docker.io/library/golang:1.24-alpine AS build
+WORKDIR /src
+COPY . .
+RUN go mod download && CGO_ENABLED=0 go build -o /out/kizuna ./cmd/kizuna
+
+FROM gcr.io/distroless/static-debian12
+COPY --from=build /out/kizuna /usr/local/bin/kizuna
+COPY configs/config.yaml /etc/kizuna/config.yaml
+ENTRYPOINT ["/usr/local/bin/kizuna","-config","/etc/kizuna/config.yaml"]

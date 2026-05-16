@@ -1,0 +1,24 @@
+[Unit]
+Description=Kizuna Connectivity Daemon (Windows NCSI/NLA compatible)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kizuna
+Group=kizuna
+ExecStart=/usr/local/bin/kizuna -config /etc/kizuna/config.yaml
+Restart=always
+RestartSec=2
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/log/kizuna
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

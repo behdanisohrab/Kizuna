@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  kizuna:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kizuna
+    restart: unless-stopped
+    environment:
+      KIZUNA_HTTP_ADDR: ":8080"
+      KIZUNA_HTTP_BEHIND_PROXY: "true"
+      KIZUNA_HTTP_REAL_IP_HEADER: "X-Forwarded-For"
+      KIZUNA_DNS_ADDR: ":5353"
+      KIZUNA_DNS_A_RECORDS: "dns.kizuna.ir=131.107.255.255,connectivity.example.ir=203.0.113.10"
+      KIZUNA_CONNECT_TEST_STRING: "Microsoft Connect Test"
+      KIZUNA_NCSI_STRING: "Microsoft NCSI"
+      KIZUNA_PORTAL_ENABLED: "false"
+      KIZUNA_PORTAL_REDIRECT_URL: ""
+      KIZUNA_SECURITY_ALLOWED_CIDRS: "0.0.0.0/0,::/0"
+      KIZUNA_SECURITY_TRUSTED_PROXY_IPS: "172.16.0.0/12,10.0.0.0/8,192.168.0.0/16"
+      KIZUNA_RATE_LIMIT_RPS: "5000"
+    volumes:
+      - ./configs/config.yaml:/etc/kizuna/config.yaml:ro
+    command: ["-config", "/etc/kizuna/config.yaml"]
+    ports:
+      - "80:8080/tcp"
+      - "53:5353/udp"
+      - "53:5353/tcp"
+
+  caddy:
+    image: caddy:2.10
+    container_name: kizuna-caddy
+    restart: unless-stopped
+    depends_on:
+      - kizuna
+    ports:
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
